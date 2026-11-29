@@ -16,7 +16,8 @@ const PAGE_CONFIG = {
         title: 'Pricing - Antique Photo Parlour',
         route: '/pages/pricing/pricing.html',
         css: '/css/pages/pricing.css',
-        container: 'pricing-container'
+        container: 'pricing-container',
+        init: () => import('./pricing.js').then(m => m.initializePricingPage())
     },
     'themes': {
         title: 'Themes - Antique Photo Parlour',

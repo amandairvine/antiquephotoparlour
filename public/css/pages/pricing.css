@@ -1,4 +1,4 @@
-/* Pricing CSS */
+/* #region Base & Page Containers */
 
 body {
   width: 100%;
@@ -21,6 +21,7 @@ body {
   border: 0;
 }
 
+/* Outer page layout & scrollable card wrapper */
 .pricing-container {
   display: flex;
   flex-direction: column;
@@ -28,6 +29,7 @@ body {
   align-items: center;
   width: 100%;
   margin-top: 1rem;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 .pricing-content-wrapper {
@@ -42,8 +44,10 @@ body {
   padding: 0.6rem;
   overflow-y: auto;
   overflow-x: hidden;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
+/* Main content area & prices stack */
 .content-area {
   display: flex;
   justify-content: center;
@@ -60,20 +64,13 @@ body {
   align-items: center;
   width: 100%;
   padding-top: 0.6rem;
-  animation: fadeIn 0.5s ease-in-out;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* #endregion */
 
+/* #region Shared Section Cards & Headers */
+
+/* Shared card frames for Sitting Fees and Additional Options */
 .sitting-fees,
 .additional-options {
   display: flex;
@@ -94,6 +91,7 @@ body {
   background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
 }
 
+/* Top Pricing banner, Sitting Fee header, and Additional Options header */
 .pricing-header,
 .sitting-header,
 .options-header {
@@ -137,17 +135,32 @@ body {
   height: auto;
 }
 
+.sidebar-headers,
+.additional-sitting-info {
+  display: none;
+}
+
 .sitting-header img {
   max-width: 6rem;
   padding-bottom: 0.4rem;
   height: auto;
 }
 
+.options-header img {
+  max-width: 10rem;
+  padding-bottom: 0.5rem;
+}
+
+/* #endregion */
+
+/* #region Sitting Fees Section */
+
 .additional-person br,
 .options-grid-item h4 br {
   display: none;
 }
 
+/* Sitting description & additional person note */
 .sitting-description,
 .additional-person {
   font-size: 12px;
@@ -160,8 +173,12 @@ body {
     -1px 1px 0 #a20003,
     1px 1px 0 #a20003;
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
+/* People count images (left column) & sitting prices (right column) */
 .price-list {
   display: flex;
   flex-direction: row;
@@ -200,6 +217,9 @@ body {
     1px -1px 0 #a20003,
     -1px 1px 0 #a20003,
     1px 1px 0 #a20003;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
 .sitting-prices p {
@@ -210,6 +230,7 @@ body {
   padding-top: 0.1rem;
 }
 
+/* Sitting fee inner card container */
 .sitting-fee-list {
   padding: 0.8rem 0.6rem;
   height: auto;
@@ -218,11 +239,11 @@ body {
   border-radius: 0.8rem;
 }
 
-.options-header img {
-  max-width: 10rem;
-  padding-bottom: 0.5rem;
-}
+/* #endregion */
 
+/* #region Additional Options Section */
+
+/* Options stack / grid container */
 .options-list {
   width: 100%;
 }
@@ -234,6 +255,7 @@ body {
   width: 100%;
 }
 
+/* Individual option cards */
 .options-grid-item {
   display: flex;
   flex-direction: column;
@@ -248,6 +270,7 @@ body {
   gap: 0.4rem;
 }
 
+/* Option headings, dividers, and labels */
 .options-grid-item h2,
 .options-prices p {
   font-size: 14px;
@@ -260,6 +283,9 @@ body {
     -1px 1px 0 #a20003,
     1px 1px 0 #a20003;
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
 .options-grid-item img {
@@ -278,6 +304,9 @@ body {
     -1px 1px 0 #a20003,
     1px 1px 0 #a20003;
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
 .options-grid-item h4 {
@@ -291,8 +320,12 @@ body {
     -1px 1px 0 #a20003,
     1px 1px 0 #a20003;
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
+/* Price rows, print sizes, and price columns inside option cards */
 .price-group {
   gap: 0;
 }
@@ -311,6 +344,9 @@ body {
 
 .print-sizes p {
   font-size: 13px;
+  transition:
+    transform 0.3s ease,
+    font-size 0.5s ease-in-out;
 }
 
 #enlargements .print-sizes {
@@ -323,6 +359,10 @@ body {
   align-items: flex-start;
   justify-content: space-between;
 }
+
+/* #endregion */
+
+/* #region Scrollbar Styling */
 
 /* WebKit browsers: Chrome, Safari, Edge */
 .pricing-container::-webkit-scrollbar {
@@ -345,9 +385,99 @@ body {
   scrollbar-color: #e8c775 #480204;
 }
 
-/* #region Height Adjustments: */
+/* #endregion */
+
+/* #region Responsive Breakpoints & Media Queries */
+
+/* #region Height Adjustments */
+
+@media (min-width: 660px) and (max-width: 1024px) and (max-height: 885px) {
+  .content-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .content-area .prices {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.4rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    flex: 0 0 50%;
+    width: 50%;
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  .prices .sitting-pricing {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .sitting-pricing .sitting-header {
+    flex-shrink: 0;
+  }
+
+  .sitting-pricing .sitting-fees {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .sitting-fees .sitting-fee-list {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.6rem;
+    gap: 0.6rem;
+  }
+
+  .sitting-fee-list > * {
+    flex-shrink: 0;
+  }
+
+  .sitting-fee-list .price-list {
+    flex: 1 0 auto;
+    height: auto;
+    max-height: none;
+  }
+
+  .sitting-description br {
+    display: none;
+  }
+}
 
 @media (min-width: 1024px) and (max-width: 1439px) and (max-height: 800px) {
+  /* Wrapper & main content max-height */
   .pricing-container .pricing-content-wrapper {
     max-height: calc(100vh - 20.4rem);
   }
@@ -358,6 +488,7 @@ body {
 }
 
 @media (min-width: 1440px) and (max-height: 800px) {
+  /* Wrapper & main content max-height */
   .pricing-container .pricing-content-wrapper {
     max-height: calc(100vh - 23rem);
   }
@@ -369,15 +500,10 @@ body {
 
 /* #endregion */
 
-@media (max-width: 330px) {
-  .options-grid-item h2,
-  .options-prices p,
-  .options-grid-item h3,
-  .options-grid-item h4,
-  .print-sizes p {
-    font-size: 4vw;
-  }
+/* #region Small Mobile (<= 330px) */
 
+@media (max-width: 330px) {
+  /* Page & header layout */
   .prices {
     display: flex;
     flex-direction: column;
@@ -398,36 +524,22 @@ body {
     width: 88%;
   }
 
-  .br {
-    display: none;
+  /* .additional-options typography */
+  .options-grid-item h2,
+  .options-prices p,
+  .options-grid-item h3,
+  .options-grid-item h4,
+  .print-sizes p {
+    font-size: 4vw;
   }
 }
 
+/* #endregion */
+
+/* #region Tablet / Small Landscape (660px–1024px) */
+
 @media (min-width: 660px) and (max-width: 1023px) {
-  .sitting-prices {
-    font-size: 18px;
-  }
-
-  .options-grid-item h2,
-  .options-prices p,
-  .print-sizes p {
-    font-size: 16px;
-  }
-
-  .options-grid-item h3,
-  .sitting-description,
-  .additional-person {
-    font-size: 14px;
-  }
-
-  .price-list #one-person img {
-    max-width: 6.1rem;
-  }
-
-  .price-list img {
-    max-width: 5.7rem;
-  }
-
+  /* Outer container, header & shared layout */
   .content-area {
     flex: 1 0 0;
     height: auto;
@@ -448,7 +560,7 @@ body {
 
   .pricing-header-container {
     max-width: none;
-    padding-right: 0.8rem;
+    padding-right: 1rem;
     border: none;
     background: none;
   }
@@ -473,6 +585,8 @@ body {
     max-height: none;
     align-items: stretch;
     box-sizing: border-box;
+    min-height: 0;
+    padding-top: 0;
   }
 
   .sitting-pricing,
@@ -483,10 +597,6 @@ body {
     position: static;
     border: none;
     background: none;
-  }
-
-  .additional-options {
-    align-items: flex-start;
   }
 
   .sitting-header,
@@ -502,75 +612,11 @@ body {
     padding: 0;
   }
 
-  .sitting-header img {
-    max-width: 7.4rem;
-  }
-
-  .options-header {
-    max-width: 18.3rem;
-    z-index: 2;
-  }
-
-  .options-header img {
-    max-width: 12.6rem;
-  }
-
-  .additional-options {
-    height: 100%;
-    padding: 0.6rem 0 0 0;
-  }
-
-  .options-list,
-  .additional-options,
-  .sitting-fees {
-    height: 100%;
-    justify-content: flex-start;
-  }
-
-  .prices {
-    min-height: 0;
-    max-height: none;
-    padding-top: 0;
-  }
-
-  .sitting-fees {
-    gap: 0.6rem;
-  }
-
-  .sitting-fee-list {
-    flex: 1;
-    height: auto;
-  }
-
-  .options-list {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow-y: auto;
-    margin-top: -0.6rem;
-    padding: 1.2rem 1rem 0.6rem 0;
-  }
-
-  .options-list .options {
-    gap: 0.6rem;
-  }
-
-  .price-list {
-    height: calc(100vh - 42rem);
-  }
-}
-
-/* ORIGINAL @media (min-width: 660px) and (max-width: 1023px) {
+  /* Sitting Styling */
   .sitting-prices {
     font-size: 18px;
   }
 
-  .options-grid-item h2,
-  .options-prices p,
-  .print-sizes p {
-    font-size: 16px;
-  }
-
-  .options-grid-item h3,
   .sitting-description,
   .additional-person {
     font-size: 14px;
@@ -584,19 +630,395 @@ body {
     max-width: 5.7rem;
   }
 
-  .content-area {
-    flex: 1 0 auto;
+  .sitting-header img {
+    max-width: 7.4rem;
+  }
+
+  .sitting-fees {
+    height: 100%;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    padding-left: 0;
+  }
+
+  .sitting-fee-list {
+    flex: 1;
     height: auto;
   }
 
+  .price-list {
+    height: calc(100vh - 42rem);
+  }
+
+  /* Additional Options Styling */
+  .options-grid-item h2,
+  .options-prices p,
+  .print-sizes p {
+    font-size: 16px;
+  }
+
+  .options-grid-item h3 {
+    font-size: 14px;
+  }
+
+  .additional-options {
+    align-items: flex-start;
+    height: 100%;
+    padding: 0.6rem 0 0 0;
+    justify-content: flex-start;
+  }
+
+  .options-header {
+    max-width: 18.3rem;
+    z-index: 2;
+  }
+
+  .options-header img {
+    max-width: 12.6rem;
+  }
+
+  .options-list {
+    height: 100%;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: -0.6rem;
+    padding: 1.2rem 1rem 0.6rem 0;
+  }
+
+  .options-list .options {
+    gap: 0.6rem;
+  }
+}
+
+/* #endregion */
+
+/* #region Desktop (1024px–1439px) */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .sitting-prices,
+  .options-grid-item h2 {
+    font-size: 20px;
+  }
+
+  .options-prices p,
+  .options-grid-item h3 {
+    font-size: 18px;
+  }
+
+  .sitting-description,
+  .additional-person,
+  .options-grid-item h4 {
+    font-size: 16px;
+  }
+
+  .content-area {
+    flex: 1 0 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .content-area,
+  .pricing-content-wrapper,
+  .pricing-header-container,
+  .sidebar-sitting-header,
+  .sidebar-options-header,
+  .sitting-header,
+  .options-header,
+  .options-grid-item,
+  .additional-options,
+  .price-list,
+  .additional-sitting-info {
+    border: 4px solid #e8c775;
+    border-radius: 0.8rem;
+    background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
+    box-shadow: 0px 6px 4px rgba(34, 0, 1, 0.8);
+  }
+
+  .content-area .prices {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .prices .sitting-pricing {
+    padding: 0;
+  }
+
+  .prices .additional-options {
+    padding: 0.6rem 0 0 0.6rem;
+    overflow: hidden;
+  }
+
+  .additional-options .options-header {
+    z-index: 2;
+    max-width: 34rem;
+    margin-right: 0.6rem;
+  }
+
+  .additional-options .options-list {
+    position: relative;
+    top: -0.8rem;
+    overflow-y: scroll;
+    padding: 1.4rem 0.6rem 0.6rem 0;
+    min-height: calc(100vh - 26.4rem);
+  }
+
+  .options-list .options {
+    padding: 0 0.1rem;
+  }
+
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    position: static;
+    height: 100%;
+  }
+
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    border: none;
+    background: none;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .sitting-fees {
+    gap: 0.8rem;
+  }
+
+  .sitting-fees,
+  .sitting-fee-list,
+  .price-list {
+    height: 100%;
+  }
+
+  .pricing-container {
+    padding: 0.8rem 0 0;
+    margin: 0;
+    height: 100%;
+    justify-content: space-between;
+  }
+
   .pricing-content-wrapper {
-    max-width: 40rem;
-    padding: 0.8rem;
+    flex-direction: row;
+    max-width: 56.2rem;
     gap: 0.6rem;
   }
 
   .pricing-header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 18rem;
+    height: 100%;
+    padding: 0.6rem;
+  }
+
+  .pricing-header {
+    justify-content: flex-start;
+    border: none;
+    background: none;
+  }
+
+  .pricing-header-container .pricing-header img {
+    max-width: 8rem;
+  }
+
+  .sitting-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .sitting-fee-list .sitting-description,
+  .sitting-fee-list .additional-person {
+    display: none;
+  }
+
+  .sitting-fees .sitting-fee-list {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    gap: 0.8rem;
+    overflow: unset;
+  }
+
+  .additional-sitting-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 40%;
+    height: 100%;
+    padding: 0.6rem;
+  }
+
+  .additional-sitting-info .sitting-description,
+  .additional-sitting-info .additional-person {
+    display: flex;
+  }
+
+  .price-list {
+    padding: 0.6rem 0 0.4rem;
+  }
+
+  .price-list #one-person img {
+    max-width: 7.2rem;
+  }
+
+  .price-list img {
+    max-width: 6.8rem;
+  }
+
+  .sitting-header img,
+  .options-header img {
+    padding: 0.6rem 0;
+  }
+
+  .people {
+    padding-left: 1.6rem;
+  }
+
+  .people,
+  .sitting-prices {
+    width: 44%;
+  }
+
+  .options-list .options {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .options-grid-item img {
+    max-width: 10rem;
+    max-height: 0.5rem;
+  }
+
+  .additional-person br,
+  .options-grid-item h4 br {
+    display: flex;
+  }
+
+  /* Sidebar header buttons */
+  .sidebar-headers {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    width: 100%;
+  }
+
+  .sitting-header img,
+  .sidebar-sitting-header img {
+    max-width: 8rem;
+    height: auto;
+  }
+
+  .options-header img,
+  .sidebar-options-header img {
+    max-width: 13.6rem;
+  }
+
+  .sidebar-sitting-header,
+  .sidebar-options-header {
+    display: flex;
+    justify-content: center;
+    padding: 0.6rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .sidebar-options-header {
+    padding-top: 0.8rem;
+  }
+
+  .sidebar-sitting-header.active,
+  .sidebar-options-header.active {
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  .sidebar-sitting-header:hover,
+  .sidebar-options-header:hover {
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  .sidebar-sitting-header:focus-visible,
+  .sidebar-options-header:focus-visible {
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  /* Show only the selected panel */
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    display: none;
+  }
+
+  .prices .sitting-pricing.active,
+  .prices .additional-options.active {
+    display: flex;
+    justify-content: flex-start;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+}
+
+/* @media (min-width: 1024px) and (max-width: 1439px) {
+  .content-area {
+    flex: 1 0 0;
+    height: auto;
+    min-height: 0;
+  }
+
+  .pricing-container {
+    padding: 0.8rem 0 0;
+    margin: 0;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .pricing-content-wrapper {
+    border: 4px solid #e8c775;
+    border-radius: 0.8rem;
+    background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
+    max-width: 56.2rem;
+    padding: 0.6rem 0 0 0.6rem;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .pricing-header-container {
     max-width: none;
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+    border: none;
+    background: none;
+  }
+
+  .pricing-header-container .pricing-header,
+  .sitting-fee-list,
+  .options-grid-item,
+  .sitting-header,
+  .options-header {
+    border: 4px solid #e8c775;
+    border-radius: 0.8rem;
+    background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
+    padding: 0.8rem 0;
+  }
+
+  .pricing-header-container .pricing-header {
+    padding: 0.6rem 0.4rem 0.4rem;
   }
 
   .pricing-header-container .pricing-header img {
@@ -609,206 +1031,114 @@ body {
     width: 100%;
     min-width: 0;
     max-width: none;
-  }
-
-  .sitting-header img {
-    max-width: 6.6rem;
-  }
-
-  .options-header img {
-    max-width: 10.8rem;
-  }
-
-  .additional-options {
-    margin-bottom: 0.8rem;
     height: 100%;
-  }
-
-  .options-list,
-  .additional-options,
-  .sitting-fees {
-    height: 100%;
-    justify-content: flex-start;
-  }
-
-  .prices {
-    min-height: 0;
     max-height: none;
-  }
-
-  .sitting-pricing {
-    position: sticky;
-    top: 0;
-    height: calc(100vh - 28.6rem);
-  }
-
-  .sitting-fee-list {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    height: calc(100vh - 30rem);
-  }
-} */
-
-/* @media (min-width: 660px) {
-  .content-area {
-    top: 0.6rem;
-    padding: 0 1rem 1rem;
-  }
-
-  .prices {
-    gap: 0.6rem;
+    align-items: stretch;
+    box-sizing: border-box;
+    min-height: 0;
+    padding-top: 0;
   }
 
   .sitting-pricing,
   .additional-options {
-    padding: 1rem 2rem;
+    height: 100%;
+    margin-bottom: 0;
+    min-height: 0;
+    position: static;
+    border: none;
+    background: none;
+    padding: 0.6rem 0 0 0;
   }
 
-  .pricing-header-container {
-    margin: 0;
-    width: 88%;
-    max-width: 37rem;
-  }
-
-  .pricing-header-container .pricing-header img {
-    max-width: 6rem;
-  }
-
-  .sitting-header img {
-    max-width: 8rem;
-    transition: max-width 0.3s ease;
-  }
-
+  .sitting-header img,
   .options-header img {
-    max-width: 14rem;
-    padding-bottom: 1rem;
+    padding: 0;
   }
 
-  .sitting-prices,
-  .options-grid-item h2,
+  .sitting-prices {
+    font-size: 18px;
+  }
+
   .sitting-description,
   .additional-person {
-    font-size: 18px;
-    transition: font-size 0.3s ease;
-  }
-
-  #certificates h3:nth-child(4),
-  .options-grid-item h3,
-  .options-grid-item h4,
-  .options-prices p {
-    font-size: 16px;
-    transition: font-size 0.3s ease;
-  }
-
-  .price-list {
-    margin: 0 6rem;
-    transition: margin 0.3s ease;
-  }
-
-  .price-list img {
-    max-width: 6.8rem;
-    transition: max-width 0.3s ease;
+    font-size: 14px;
   }
 
   .price-list #one-person img {
-    max-width: 7.2rem;
-    margin-bottom: 0.4rem;
+    max-width: 6.1rem;
   }
 
-  .sitting-prices p:first-of-type {
-    padding-bottom: 0.2rem;
+  .price-list img {
+    max-width: 5.7rem;
   }
 
-  .sitting-prices p {
-    padding-bottom: 0.3rem;
+  .sitting-pricing {
+    width: 40%;
   }
 
-  .additional-options {
-    margin-bottom: 0.6rem;
+  .sitting-header img {
+    max-width: 7.4rem;
   }
 
-  .options {
+  .sitting-fees {
+    height: 100%;
+    justify-content: flex-start;
     gap: 0.6rem;
+    padding: 0 0.8rem;
   }
 
-  .options-grid-item {
-    min-height: 8rem;
-    padding: 1rem;
-  }
-
-  .options-grid-item img {
-    max-width: 8rem;
-    margin-bottom: 0.4rem;
-  }
-
-  #package h3 {
-    padding: 0.5rem 0;
-  }
-
-  #package .options-prices {
-    padding-bottom: 0.6rem;
-  }
-
-  #christmas .options-prices {
-    padding-bottom: 0.8rem;
-  }
-
-  #christmas .print-prices,
-  #christmas .print-sizes {
-    gap: 0.2rem;
-  }
-
-  #christmas .options-prices {
-    margin-right: 1.2rem;
-  }
-
-  #christmas {
-    padding-bottom: 0.2rem;
-  }
-
-  #certificates h3 {
-    padding-bottom: 0;
-  }
-} */
-/* 
-@media (max-height: 955px) {
-  .content-area .prices {
+  .sitting-fee-list {
+    flex: 1;
     height: auto;
   }
 
-  .content .additional-options .options-list {
+  .price-list {
+    height: calc(100vh - 42rem);
+  }
+
+  .options-grid-item h2,
+  .options-prices p,
+  .print-sizes p {
+    font-size: 16px;
+  }
+
+  .options-grid-item h3 {
+    font-size: 14px;
+  }
+
+  .additional-options {
+    width: 60%;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .options-header {
+    max-width: 26.2rem;
+    z-index: 2;
+  }
+
+  .options-header img {
+    max-width: 12.6rem;
+  }
+
+  .options-list {
+    height: 100%;
+    justify-content: flex-start;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: -0.6rem;
+    padding: 1.2rem 1rem 0.6rem 0;
+  }
+
+  .options-list .options {
     gap: 0.6rem;
   }
-
-  .options #certificates h4,
-  .options #certificates h3 {
-    line-height: 1;
-    padding: 0.2rem 0;
-  }
-
-  #christmas .print-prices,
-  #christmas .print-sizes {
-    gap: 0.4rem;
-  }
 } */
 
-/* @media (min-height: 960px) {
-  .content-area .prices {
-    height: 100%;
-  }
+/* #endregion */
 
-  .options .options-grid-item {
-    justify-content: center;
-    max-height: none;
-  }
-} */
-
-@media (min-width: 1023px) and (max-width: 1439px) {
-  .pricing-content-wrapper {
-    max-width: 40rem;
-  }
-}
+/* #region Archived / Inactive Media Queries */
 
 /* @media (min-width: 1023px) {
   .pricing-container {
@@ -1014,7 +1344,12 @@ body {
   }
 } */
 
+/* #endregion */
+
+/* #region Large Desktop (1440px+) */
+
 @media (min-width: 1440px) {
+  /* Outer container, header & shared layout */
   .pricing-header-container {
     max-width: 84rem;
     width: 100%;
@@ -1039,6 +1374,17 @@ body {
     height: auto;
   }
 
+  .pricing-header {
+    padding: 0;
+  }
+
+  .pricing-header-container .pricing-header img {
+    max-width: 13rem;
+    transition: max-width 0.3s ease;
+    padding: 0.8rem 2rem 0.6rem;
+  }
+
+  /* Sitting Styling */
   .sitting-pricing {
     display: flex;
     flex-direction: column;
@@ -1072,22 +1418,24 @@ body {
     border: 5px solid #e8c775;
   }
 
-  .pricing-header {
-    padding: 0;
-  }
-
-  .pricing-header-container .pricing-header img {
-    max-width: 13rem;
-    transition: max-width 0.3s ease;
-    padding: 0.8rem 2rem 0.6rem;
-  }
-
   .sitting-header img {
     max-width: 13rem;
     padding-bottom: 0.7rem;
     transition: max-width 0.3s ease;
   }
 
+  .sitting-prices {
+    font-size: 26px;
+    transition: font-size 0.3s ease;
+  }
+
+  .sitting-description,
+  .additional-person {
+    font-size: 24px;
+    transition: font-size 0.3s ease;
+  }
+
+  /* Additional Options Styling */
   .options-header img {
     max-width: 23rem;
     padding-bottom: 0.5rem;
@@ -1097,16 +1445,13 @@ body {
   .options-grid-item h3,
   #package h3,
   #christmas .options-prices,
-  #certificates h3:nth-child(4),
-  .sitting-prices {
+  #certificates h3:nth-child(4) {
     font-size: 26px;
     transition: font-size 0.3s ease;
   }
 
   .options-grid-item h4,
-  .options-prices p,
-  .sitting-description,
-  .additional-person {
+  .options-prices p {
     font-size: 24px;
     transition: font-size 0.3s ease;
   }
@@ -1177,3 +1522,7 @@ body {
     gap: 0.4rem;
   }
 } */
+
+/* #endregion */
+
+/* #endregion */

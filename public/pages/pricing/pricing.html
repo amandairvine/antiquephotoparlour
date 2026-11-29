@@ -6,11 +6,24 @@
                 <img src="../../img/headers/prices-headers/pricing.webp" alt="Pricing" />
                 <h1 class="sr-only">Pricing</h1>
             </div>
+
+            <div class="sidebar-headers">
+                <button type="button" class="sidebar-sitting-header active" data-target=".sitting-pricing"
+                    aria-pressed="true">
+                    <img src="../../img/headers/prices-headers/sitting-fee.webp" alt="Sitting Fee" />
+                </button>
+
+                <button type="button" class="sidebar-options-header" data-target=".additional-options"
+                    aria-pressed="false">
+                    <img src="../../img/headers/prices-headers/additional-options.webp" alt="Additional Options" />
+                </button>
+            </div>
+
         </div>
 
         <main class="content-area">
             <div class="prices">
-                <div class="sitting-pricing">
+                <div class="sitting-pricing active">
                     <div class="sitting-fees">
                         <div class="sitting-header">
                             <img src="../../img/headers/prices-headers/sitting-fee.webp" alt="Sitting Fee" />
@@ -47,7 +60,7 @@
                                         <h1 class="sr-only">Four People</h1>
                                     </div>
 
-                                    <div class="five-people">
+                                    <div id="five-people">
                                         <img src="../../img/headers/prices-headers/people-number/five-people.webp"
                                             alt="Five People" />
                                         <h1 class="sr-only">Five People</h1>
@@ -72,13 +85,19 @@
                             <p class="additional-person">Add $15.00 per<br> Additional Person
                             </p>
 
+                            <div class="additional-sitting-info">
+                                <p class="sitting-description">Includes One<br> Unframed 8x10 Portrait
+                                </p>
+                                <p class="additional-person">Add $15.00 per<br> Additional Person
+                                </p>
+                            </div>
+
                         </div>
 
                     </div>
                 </div>
 
                 <div class="additional-options">
-
                     <div class="options-header">
                         <img src="../../img/headers/prices-headers/additional-options.webp" alt="Additional Options" />
                         <h1 class="sr-only">Additional Options</h1>
