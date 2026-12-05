@@ -533,6 +533,12 @@ body {
   }
 }
 
+@media (min-width: 1440px) and (min-height: 800px) {
+  .additional-options .options-list .options {
+    height: auto;
+  }
+}
+
 /* #endregion */
 
 /* #region Small Mobile (<= 330px) */
@@ -756,7 +762,6 @@ body {
   }
 
   .content-area,
-  .pricing-content-wrapper,
   .pricing-header-container,
   .sidebar-sitting-header,
   .sidebar-options-header,
@@ -769,6 +774,16 @@ body {
     border: 4px solid #e8c775;
     border-radius: 0.8rem;
     background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
+    box-shadow: 0px 6px 4px rgba(34, 0, 1, 0.8);
+  }
+
+  .pricing-content-wrapper .content-area {
+    background: none;
+  }
+
+  .pricing-header-container {
+    border: 4px solid #e8c775;
+    border-radius: 0.8rem;
     box-shadow: 0px 6px 4px rgba(34, 0, 1, 0.8);
   }
 
@@ -850,6 +865,8 @@ body {
     max-width: 56.2rem;
     gap: 0.6rem;
     max-height: calc(100vh - 20.4rem);
+    border: 4px solid #e8c775;
+    border-radius: 0.8rem;
   }
 
   .pricing-header-container {
@@ -1018,390 +1035,334 @@ body {
 
 /* #endregion */
 
-/* #region Archived / Inactive Media Queries */
+/* #region Large Desktop (1440px+) */
 
-/* @media (min-width: 1023px) {
-  .pricing-container {
-    justify-content: flex-start;
+@media (min-width: 1440px) {
+  .sitting-prices,
+  .options-grid-item h2 {
+    font-size: 24px;
+  }
+
+  .options-prices p,
+  .options-grid-item h3,
+  .sitting-description,
+  .additional-person {
+    font-size: 20px;
+  }
+
+  .options-grid-item h4 {
+    font-size: 18px;
   }
 
   .content-area {
-    top: 0.4rem;
-    max-width: 56rem;
-    height: 90%;
-  }
-
-  .prices {
+    flex: 1 0 0;
     height: auto;
+    min-height: 0;
+    max-height: calc(100vh - 20.4rem);
   }
 
-  .sitting-pricing,
-  .additional-options {
-    height: auto;
-  }
-
-  .pricing-header-container {
-    max-width: 54rem;
+  .content-area,
+  .pricing-header-container,
+  .sidebar-sitting-header,
+  .sidebar-options-header,
+  .sitting-header,
+  .options-header,
+  .options-grid-item,
+  .additional-options,
+  .price-list,
+  .additional-sitting-info {
+    border: 5px solid #e8c775;
     border-radius: 1rem;
-    border: 4px solid #e8c775;
+    background: linear-gradient(90deg, #480204 0%, #800407 50%, #480204 100%);
+    box-shadow: 0px 6px 4px rgba(34, 0, 1, 0.8);
   }
 
-  .pricing-header {
-    padding: 0.8rem 2rem 0.6rem;
+  .pricing-content-wrapper .content-area {
+    background: none;
   }
 
-  .pricing-header-container .pricing-header img {
-    max-width: 7rem;
-    transition: max-width 0.3s ease;
+  .content-area .prices {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
   }
 
-  .sitting-header img {
-    max-width: 9.6rem;
-    padding-bottom: 0.7rem;
-    transition: max-width 0.3s ease;
+  .prices .sitting-pricing {
+    padding: 0;
   }
 
-  .options-header img {
-    max-width: 17rem;
-    padding-bottom: 0.5rem;
+  .prices .additional-options {
+    padding: 1rem 0 0 0.6rem;
+    overflow: hidden;
   }
 
-  .options-grid-item img {
-    max-width: 8rem;
-    margin-bottom: 0.2rem;
+  .additional-options .options-header {
+    z-index: 2;
+    max-width: 55.6rem;
+    margin-right: 0.6rem;
   }
 
-  .prices {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: stretch;
+  .additional-options .options-list {
+    position: relative;
+    top: -0.8rem;
+    overflow-y: scroll;
+    padding: 1.6rem 1rem 1.2rem 0.4rem;
+    min-height: calc(100vh - 32.3rem);
+  }
+
+  .options-list .options {
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 0 0.1rem;
+    gap: 1rem;
     height: 100%;
-    gap: 0.2rem;
   }
 
-  .sitting-pricing {
-    width: 30%;
-    border-radius: 1rem;
-    border: 4px solid #e8c775;
-    padding: 0.8rem 0.6rem 0.6rem;
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    position: static;
+    height: 100%;
+    border: none;
+    background: none;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .options-grid-item {
+    justify-content: space-between;
+    min-height: auto;
   }
 
   .sitting-fees {
+    gap: 0.8rem;
+  }
+
+  .sitting-fees,
+  .additional-options {
+    padding: 1rem;
+  }
+
+  .sitting-fees,
+  .sitting-fee-list,
+  .price-list {
     height: 100%;
+  }
+
+  .pricing-container {
+    padding: 1.4rem 0 0;
+    margin: 0;
+    height: 100%;
+    max-height: calc(100vh - 23rem);
+    justify-content: space-between;
+  }
+
+  .pricing-content-wrapper {
+    flex-direction: row;
+    max-width: 86rem;
+    gap: 1rem;
+    padding: 1rem;
+    max-height: calc(100vh - 20.4rem);
+    border: 5px solid #e8c775;
+    border-radius: 1rem;
+  }
+
+  .pricing-header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 24rem;
+    height: 100%;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .pricing-header {
+    justify-content: flex-start;
+    border: none;
+    background: none;
+  }
+
+  .pricing-header-container .pricing-header img {
+    max-width: 9rem;
+  }
+
+  .sitting-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .sitting-fee-list .sitting-description,
+  .sitting-fee-list .additional-person {
+    display: none;
+  }
+
+  .sitting-fees .sitting-fee-list {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    gap: 1rem;
+    overflow: unset;
+  }
+
+  .additional-sitting-info {
+    display: flex;
+    flex-direction: column;
     justify-content: space-evenly;
+    align-items: center;
+    width: 45%;
+    height: 100%;
+    padding: 0.6rem;
+  }
+
+  .additional-sitting-info .sitting-description,
+  .additional-sitting-info .additional-person {
+    display: flex;
   }
 
   .price-list {
-    height: 100%;
-    gap: 1rem;
-    margin: 0;
-  }
-
-  .price-list img {
-    max-width: 7rem;
-    transition: max-width 0.3s ease;
+    padding: 0.8rem 0 0.4rem;
+    width: 66%;
   }
 
   .price-list #one-person img {
-    max-width: 7.8rem;
-    margin-bottom: 0.5rem;
-    padding-left: 0.6rem;
+    max-width: 8.4rem;
+    margin-bottom: 0.4rem;
+    padding: 0 0.2rem 0 0.6rem;
   }
 
-  .sitting-fee-list {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 1rem;
-    border: 4px solid #e8c775;
+  .price-list img {
+    max-width: 7.6rem;
   }
 
-  .additional-options {
-    display: flex;
-    flex-direction: column;
-    width: 68%;
-    margin: 0;
-    border-radius: 1rem;
-    border: 4px solid #e8c775;
-    padding: 0.8rem 0.6rem 0.6rem;
+  .sitting-header img,
+  .options-header img {
+    padding: 0.6rem 0;
   }
 
-  .sitting-description,
-  .additional-person,
-  .options-grid-item h4,
-  .options-prices p,
-  .options-grid-item h3 {
-    font-size: 18px;
-    transition: font-size 0.3s ease;
+  .people {
+    padding-left: 2rem;
+  }
+
+  .sitting-prices {
+    padding-right: 2rem;
   }
 
   .people,
   .sitting-prices {
-    width: auto;
+    width: 44%;
   }
 
-  .options-list {
-    width: 100%;
-  }
-
-  .options-list .options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem;
-  }
-
-  .options-list,
-  .options-list .options {
-    height: 100%;
-    gap: 1rem;
-  }
-
-  .options-grid-item {
-    border: 4px solid #e8c775;
-    max-height: 8.8rem;
-    min-height: 8.8rem;
+  .sitting-prices p:first-of-type {
     padding: 0;
   }
 
-  #package .options-prices {
-    padding-bottom: 0;
+  .sitting-prices p:nth-child(2) {
+    padding-top: 0.2rem;
   }
 
-  #digital h3,
-  #digital .options-prices,
-  #digital .print-prices p {
-    line-height: 1.2;
-  }
-
-  #package h3,
-  #christmas .options-prices,
-  #certificates h3:nth-child(4) {
-    padding: 0;
-    font-size: 18px;
-    transition: font-size 0.3s ease;
-  }
-
-  #certificates h4,
-  #certificates h3 {
-    line-height: 1;
-    padding: 0.2rem 0;
-  }
-
-  #certificates h3:nth-child(4) {
-    padding: 0.1rem 0;
-  }
-
-  #christmas img {
-    margin-bottom: 0.4rem;
-  }
-} */
-
-/* @media (max-height: 1380px) {
-  .options .options-grid-item {
-    min-height: auto;
-    padding-bottom: 0.8rem;
-  }
-
-  .options #certificates h4,
-  .options #certificates h3 {
-    line-height: 1;
-    padding: 0.2rem 0;
-  }
-
-  #christmas .print-prices,
-  #christmas .print-sizes {
-    gap: 0.4rem;
-  }
-}
-
-@media (min-height: 1200px) {
-  .content-area .prices {
-    height: 100%;
-  }
-
-  .options .options-grid-item {
-    justify-content: center;
-  }
-} */
-
-/* #endregion */
-
-/* #region Large Desktop (1440px+) */
-
-@media (min-width: 1440px) {
-  /* Outer container, header & shared layout */
-  .pricing-header-container {
-    max-width: 84rem;
-    width: 100%;
-    border-radius: 1rem;
-    border: 5px solid #e8c775;
-  }
-
-  .content-area {
-    top: 1.4rem;
-    width: 100%;
-    max-width: 86rem;
-    height: 90%;
-  }
-
-  .prices {
-    gap: 1rem;
-  }
-
-  .sitting-pricing,
-  .additional-options {
-    padding: 1rem;
-    height: auto;
-  }
-
-  .pricing-header {
-    padding: 0;
-  }
-
-  .pricing-header-container .pricing-header img {
-    max-width: 13rem;
-    transition: max-width 0.3s ease;
-    padding: 0.8rem 2rem 0.6rem;
-  }
-
-  /* Sitting Styling */
-  .sitting-pricing {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    border: 5px solid #e8c775;
-  }
-
-  .sitting-fees {
-    height: 100%;
-    justify-content: space-evenly;
-  }
-
-  .price-list {
-    height: 100%;
-  }
-
-  .price-list #one-person img {
-    max-width: 10.8rem;
-    margin-bottom: 0.5rem;
-    padding-left: 0.6rem;
-  }
-
-  .price-list img {
-    max-width: 10rem;
-    transition: max-width 0.3s ease;
-  }
-
-  .sitting-fee-list {
-    height: 100%;
-    padding: 1rem;
-    border: 5px solid #e8c775;
-  }
-
-  .sitting-header img {
-    max-width: 13rem;
-    padding-bottom: 0.7rem;
-    transition: max-width 0.3s ease;
-  }
-
-  .sitting-prices {
-    font-size: 26px;
-    transition: font-size 0.3s ease;
-  }
-
-  .sitting-description,
-  .additional-person {
-    font-size: 24px;
-    transition: font-size 0.3s ease;
-  }
-
-  /* Additional Options Styling */
-  .options-header img {
-    max-width: 23rem;
+  .sitting-prices p {
     padding-bottom: 0.5rem;
   }
 
-  .options-grid-item h2,
-  .options-grid-item h3,
-  #package h3,
-  #christmas .options-prices,
-  #certificates h3:nth-child(4) {
-    font-size: 26px;
-    transition: font-size 0.3s ease;
-  }
-
-  .options-grid-item h4,
-  .options-prices p {
-    font-size: 24px;
-    transition: font-size 0.3s ease;
-  }
-
-  .additional-options {
-    width: 70%;
-    margin: 0;
-    border-radius: 1rem;
-    border: 5px solid #e8c775;
-  }
-
-  .options-list,
-  .options-list .options {
-    height: 100%;
-    gap: 0.6rem 1rem;
-  }
-
-  .options-grid-item {
-    justify-content: space-evenly;
-    max-height: none;
-    min-height: 14rem;
-    border: 5px solid #e8c775;
-  }
-
   .options-grid-item img {
-    max-width: 14rem;
+    max-width: 10rem;
+    max-height: 0.5rem;
   }
 
-  #certificates h4,
-  #certificates h3 {
-    line-height: 1.4;
-    padding: 0.2rem 0;
-  }
-}
-
-/* @media (min-height: 1460px) {
-  .content-area .prices {
+  .options-grid-item .options-prices,
+  .print-prices,
+  .print-sizes {
+    justify-content: space-around;
     height: 100%;
   }
 
-  .options .options-grid-item {
-    justify-content: center;
-  }
-} */
-
-/* @media (max-height: 1460px) {
-  .content-area .prices {
+  #extra .options-prices,
+  #digital .options-prices {
     height: auto;
   }
 
-  .content-area {
-    padding-bottom: 3rem;
+  .options-grid-item h4 br {
+    display: flex;
   }
 
-  .options .options-grid-item {
-    min-height: auto;
-    padding-bottom: 0.8rem;
+  .additional-person br {
+    display: none;
   }
 
-  .options #certificates h4,
-  .options #certificates h3 {
-    line-height: 1;
-    padding: 0.2rem 0;
+  /* Sidebar header buttons */
+  .sidebar-headers {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    width: 100%;
   }
 
-  #christmas .print-prices,
-  #christmas .print-sizes {
-    gap: 0.4rem;
+  .sitting-header img,
+  .sidebar-sitting-header img {
+    max-width: 10rem;
+    height: auto;
   }
-} */
+
+  .options-header img,
+  .sidebar-options-header img {
+    max-width: 17rem;
+  }
+
+  .sidebar-sitting-header,
+  .sidebar-options-header {
+    display: flex;
+    justify-content: center;
+    padding: 0.6rem;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .sidebar-options-header {
+    padding-top: 0.8rem;
+  }
+
+  .sidebar-sitting-header.active,
+  .sidebar-options-header.active {
+    background: rgba(212, 175, 55, 0.2);
+  }
+
+  .sidebar-sitting-header:hover,
+  .sidebar-options-header:hover {
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  .sidebar-sitting-header:focus-visible,
+  .sidebar-options-header:focus-visible {
+    background: rgba(212, 175, 55, 0.1);
+  }
+
+  /* Show only the selected panel */
+  .prices .sitting-pricing,
+  .prices .additional-options {
+    display: none;
+  }
+
+  .prices .sitting-pricing.active,
+  .prices .additional-options.active {
+    display: flex;
+    justify-content: flex-start;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+}
 
 /* #endregion */
 
